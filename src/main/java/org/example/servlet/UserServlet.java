@@ -8,6 +8,7 @@ import org.example.model.User;
 import org.example.service.UserService;
 
 import java.io.IOException;
+import java.util.List;
 
 //in servelts we have class endpoints not methods based endpoints
 @WebServlet("/users")
@@ -22,7 +23,7 @@ public class UserServlet extends HttpServlet {
         String email = request.getParameter("email");
         String mobile = request.getParameter("mobile");
 
-        if (id == null || name = null || email == null || mobile == null) {
+        if (id == null || name == null || email == null || mobile == null) {
             response.setStatus(400);
             response.setContentType("application/json");
             response.getWriter().write("Details Invalid");
@@ -37,21 +38,60 @@ public class UserServlet extends HttpServlet {
     }
 
     @Override
-    public void doGet(HttpServletRequest request, HttpServletResponse response)
-    {
+    public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        String idPara = request.getParameter("id");
+
+        //return all users
+        if (idPara == null) {
+            List<User> users = userService.getAllUsers();
+
+            response.setStatus(200);
+            response.setContentType("application/json");
+            response.getWriter().write(usersToJson(users));
+        }
+
+        Integer id = Integer.parseInt(idPara);
+        User user = userService.getUserById(id);
+
+        if (user == null) {
+            response.setStatus(404);
+            response.setContentType("application/json");
+        }
+
+        response.setStatus(200);
+        response.setContentType("application/json");
+
+        response.getWriter().write("{" + "\"id\": " + user.getId() + "," + "\"name\": \"" + user.getName() + "\"," + "\"email\": \"" + user.getEmail() + "\"," + "\"mobile\": \"" + user.getMobile() + "\"" + "}");
 
     }
 
     @Override
-    public void doPut(HttpServletRequest request, HttpServletResponse response)
-    {
+    public void doPut(HttpServletRequest request, HttpServletResponse response) {
 
     }
 
     @Override
-    public void doDelete(HttpServletRequest request, HttpServletResponse response)
-    {
+    public void doDelete(HttpServletRequest request, HttpServletResponse response) {
 
+    }
+
+    private String userToJson(User user){
+        return "{" + "\"id\": " + user.getId() + "," + "\"name\": \"" + user.getName() + "\"," + "\"email\": \"" + user.getEmail() + "\"," + "\"mobile\": \"" + user.getMobile() + "\"" + "}";
+    }
+
+    private String usersToJson(List<User> users){
+        StringBuilder stringBuilder = new StringBuilder();
+        stringBuilder.append("[");
+
+        for(int i = 0;i < users.size();i++){
+            stringBuilder.append(userToJson(users.get(i)));
+
+            if(i != users.size()-1) stringBuilder.append(",");
+        }
+
+        stringBuilder.append("]");
+
+        return stringBuilder.toString();
     }
 
 }
