@@ -32,7 +32,7 @@ public class UserServlet extends HttpServlet {
         User createdUser = userService.createUser(user);
         response.setStatus(201);
         response.setContentType("application/json");
-        response.getWriter().write("Added Success");
+        response.getWriter().write("{\"message\" : \"Added Success\"}");
 
     }
 
