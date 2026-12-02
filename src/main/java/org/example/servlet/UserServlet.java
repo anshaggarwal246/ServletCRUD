@@ -89,8 +89,21 @@ public class UserServlet extends HttpServlet {
     }
 
     @Override
-    public void doDelete(HttpServletRequest request, HttpServletResponse response) {
+    public void doDelete(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        Integer id = Integer.parseInt(request.getParameter("id"));
 
+        boolean chkDeleted = userService.deleteUser(id);
+
+        if (!chkDeleted) {
+            response.setStatus(404);
+            response.setContentType("application/json");
+            response.getWriter().write("{\"message\":\"User Not Found\"}");
+            return;
+        }
+
+        response.setStatus(200);
+        response.setContentType("application/json");
+        response.getWriter().write("{\"message\":\"User Deleted Success\"}");
     }
 
     private String userToJson(User user) {

@@ -40,4 +40,10 @@ public class UserService {
         return userToUpdate;
     }
 
+    public boolean deleteUser(Integer id){
+        if(userDB.get(id) == null) return false;
+
+        userDB.remove(id);
+        return true;
+    }
 }
