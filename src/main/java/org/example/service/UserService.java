@@ -27,4 +27,17 @@ public class UserService {
     public User getUserById(Integer id){
         return userDB.getOrDefault(id, null);
     }
+
+    public User updateUser(Integer id, User updatedDetails){
+        if(userDB.get(id) == null) return null;
+
+        User userToUpdate = userDB.getOrDefault(id, null);
+
+        userToUpdate.setName(updatedDetails.getName());
+        userToUpdate.setEmail(updatedDetails.getEmail());
+        userToUpdate.setMobile(updatedDetails.getMobile());
+
+        return userToUpdate;
+    }
+
 }

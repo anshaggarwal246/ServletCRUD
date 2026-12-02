@@ -66,7 +66,25 @@ public class UserServlet extends HttpServlet {
     }
 
     @Override
-    public void doPut(HttpServletRequest request, HttpServletResponse response) {
+    public void doPut(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        Integer id = Integer.parseInt(request.getParameter("id"));
+        String name = request.getParameter("name");
+        String email = request.getParameter("email");
+        String mobile = request.getParameter("mobile");
+
+        User updatedDetails = new User(id, name, email, mobile);
+        User toUpdate = userService.updateUser(id, updatedDetails);
+        if (toUpdate == null) {
+            response.setStatus(404);
+            response.setContentType("application/json");
+            response.getWriter().write("{\"message\":\"User Not Found\"}");
+            return;
+        }
+
+
+        response.setStatus(200);
+        response.setContentType("application/json");
+        response.getWriter().write("{" + "\"id\": " + updatedDetails.getId() + "," + "\"name\": \"" + updatedDetails.getName() + "\"," + "\"email\": \"" + updatedDetails.getEmail() + "\"," + "\"mobile\": \"" + updatedDetails.getMobile() + "\"" + "}");
 
     }
 
@@ -75,18 +93,18 @@ public class UserServlet extends HttpServlet {
 
     }
 
-    private String userToJson(User user){
+    private String userToJson(User user) {
         return "{" + "\"id\": " + user.getId() + "," + "\"name\": \"" + user.getName() + "\"," + "\"email\": \"" + user.getEmail() + "\"," + "\"mobile\": \"" + user.getMobile() + "\"" + "}";
     }
 
-    private String usersToJson(List<User> users){
+    private String usersToJson(List<User> users) {
         StringBuilder stringBuilder = new StringBuilder();
         stringBuilder.append("[");
 
-        for(int i = 0;i < users.size();i++){
+        for (int i = 0; i < users.size(); i++) {
             stringBuilder.append(userToJson(users.get(i)));
 
-            if(i != users.size()-1) stringBuilder.append(",");
+            if (i != users.size() - 1) stringBuilder.append(",");
         }
 
         stringBuilder.append("]");
