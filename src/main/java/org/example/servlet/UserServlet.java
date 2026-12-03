@@ -10,6 +10,9 @@ import org.example.service.UserService;
 import java.io.IOException;
 import java.util.List;
 
+//run it by adding up some war file name in url
+//localhost:8080/ServletCRUD-app/users?id=1&name=ansh&email=aa&mobile=2312
+
 //in servelts we have class endpoints not methods based endpoints
 @WebServlet("/users")
 public class UserServlet extends HttpServlet {
@@ -27,6 +30,7 @@ public class UserServlet extends HttpServlet {
             response.setStatus(400);
             response.setContentType("application/json");
             response.getWriter().write("Details Invalid");
+            return;
         }
 
         User user = new User(id, name, email, mobile);
@@ -48,6 +52,7 @@ public class UserServlet extends HttpServlet {
             response.setStatus(200);
             response.setContentType("application/json");
             response.getWriter().write(usersToJson(users));
+            return;
         }
 
         Integer id = Integer.parseInt(idPara);
@@ -56,6 +61,7 @@ public class UserServlet extends HttpServlet {
         if (user == null) {
             response.setStatus(404);
             response.setContentType("application/json");
+            return;
         }
 
         response.setStatus(200);
