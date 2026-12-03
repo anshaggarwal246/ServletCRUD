@@ -17,6 +17,10 @@
             <groupId>jakarta.servlet</groupId>
             <artifactId>jakarta.servlet-api</artifactId>
             <version>6.1.0</version>
+
+<!--            provided scope cuz tomcat have its own dependecy files-->
+<!--            so then will only be used during compilation and not inside war package -->
+<!--            to avoid dependency resolution problems -->
             <scope>provided</scope>
         </dependency>
 

@@ -10,7 +10,10 @@ import org.example.service.UserService;
 import java.io.IOException;
 import java.util.List;
 
-//run it by adding up some war file name in url
+//run it by adding up some war file name in url ->
+//cuz we can deploy multiple applications
+//and all of them can have multiple endpoints
+
 //localhost:8080/ServletCRUD-app/users?id=1&name=ansh&email=aa&mobile=2312
 
 //in servelts we have class endpoints not methods based endpoints
